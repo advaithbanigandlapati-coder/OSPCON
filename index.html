@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OspreyAI Labs - Focused Intelligence. Real Impact.</title>
+    <link rel="icon" href="https://ospreyai.cloud/wp-content/uploads/2025/06/New-Logo-OS-AI1.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            /* Brand Colors */
+            --main: #cbe4ed;
+            --bg-dark: #578098;
+            --accent: #87adc6;
+            --bg-light: #f0fbfa;
+            --shadow: #203038;
+            
+            /* Drastic, Professional Gradients */
+            /* Sharper contrast for light backgrounds */
+            --gradient-light: linear-gradient(135deg, #ffffff 0%, #d4eef7 100%);
+            
+            /* Richer mid-tone gradient */
+            --gradient-medium: linear-gradient(135deg, #cbe4ed 0%, #6faec9 100%);
+            
+            /* Deep, dramatic dark gradient for Hero/Footer (High Contrast) */
+            --gradient-dark: linear-gradient(135deg, #578098 0%, #1a2a33 100%);
+            
+            /* Almost black to deep blue for CTA areas */
+            --gradient-darker: linear-gradient(135deg, #2c4a5c 0%, #0f171c 100%);
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--shadow);
+            background: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Applied Playfair Display to Headings */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(87, 128, 152, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 30px rgba(32, 48, 56, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled { padding: 0.8rem 0; background: rgba(32, 48, 56, 0.98); }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 55px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo:hover { transform: scale(1.05); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            font-family: 'Inter', sans-serif; /* Keep nav links easy to read */
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--main);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--main); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .dropdown { position: relative; }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(32, 48, 56, 0.98); /* Darker dropdown background */
+            min-width: 280px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1rem 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.75rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+            padding: 140px 3rem 5rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(203, 228, 237, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, 20px) scale(1.05); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-subtitle {
+            font-family: 'Inter', sans-serif; /* Subtitles often look better in Sans */
+            font-size: 1.1rem;
+            color: #cbe4ed; /* Brighter accent color */
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6.5vw, 6rem);
+            color: white;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-description {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: rgba(255,255,255,0.95); /* Increased opacity for readability */
+            margin-bottom: 3.5rem;
+            max-width: 950px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border-radius: 50px; /* More modern pill shape */
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            display: inline-block;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #203038;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255,255,255,0.4);
+            background: #f0fbfa;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.4s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #cbe4ed;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        section {
+            padding: 8rem 3rem;
+            position: relative;
+            transition: all 0.6s ease;
+        }
+
+        .section-light { background: var(--bg-light); }
+        .section-medium { background: var(--gradient-light); }
+        .section-dark { background: var(--gradient-darker); color: white; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--bg-dark);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .section-dark .section-label { color: var(--main); border-color: var(--main); }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.75rem;
+            color: var(--shadow);
+            font-weight: 700;
+        }
+
+        .section-dark .section-title { color: white; }
+
+        .section-description {
+            font-size: 1.25rem;
+            color: #576b82;
+            max-width: 850px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        .section-dark .section-description { color: rgba(255,255,255,0.8); }
+
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3.5rem 2.5rem;
+            box-shadow: 0 10px 30px rgba(32, 48, 56, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(203, 228, 237, 0.4);
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-medium);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px rgba(87, 128, 152, 0.15);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-medium);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(135, 173, 198, 0.3);
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+            color: var(--shadow);
+        }
+
+        .service-subtitle {
+            font-size: 0.95rem;
+            color: var(--bg-dark);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-description {
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .service-list li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #64748b;
+        }
+
+        .service-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .content-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(32, 48, 56, 0.06);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(203, 228, 237, 0.4);
+        }
+
+        .content-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(87, 128, 152, 0.15);
+            border-color: var(--accent);
+        }
+
+        .content-title {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--shadow);
+        }
+
+        .content-description {
+            color: #64748b;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(32, 48, 56, 0.06);
+            border-left: 5px solid var(--bg-dark);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(12px);
+            box-shadow: 0 12px 40px rgba(87, 128, 152, 0.15);
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--shadow);
+            font-weight: 600;
+        }
+
+        .timeline-description { color: #64748b; font-size: 1.05rem; }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            background: var(--gradient-dark);
+            padding: 3.5rem 3rem;
+            border-radius: 24px;
+            color: white;
+            box-shadow: 0 20px 40px rgba(32, 48, 56, 0.2);
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2.5rem;
+            padding: 1.75rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+            color: #cbe4ed;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3.5rem 3rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 50px rgba(32, 48, 56, 0.08);
+            border: 1px solid rgba(203, 228, 237, 0.5);
+        }
+
+        .form-group { margin-bottom: 1.75rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--shadow);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.1rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--bg-dark);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(87, 128, 152, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .cta {
+            background: var(--gradient-darker);
+            color: white;
+            text-align: center;
+            padding: 8rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Subtle texture for CTA */
+        .cta::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+        }
+
+        .cta p {
+            font-size: 1.35rem;
+            margin-bottom: 3.5rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        footer {
+            background: #11181c;
+            color: white;
+            padding: 6rem 3rem 2.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            color: #cbe4ed;
+        }
+
+        .footer-links { list-style: none; }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2.5rem;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+
+        @media (max-width: 968px) {
+            .nav-container { padding: 0 2rem; }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: #203038;
+                flex-direction: column;
+                padding: 3rem 2rem;
+                gap: 2rem;
+                transition: left 0.4s ease;
+                align-items: flex-start;
+            }
+
+            .nav-links.active { left: 0; }
+            .mobile-menu-btn { display: block; }
+            .hero { padding: 120px 2rem 4rem; }
+            .services-grid, .content-grid { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr; }
+            section { padding: 5rem 2rem; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="mainNav">
+        <div class="nav-container">
+            <a href="javascript:void(0)" onclick="showPage('home')">
+                <img src="https://ospreyai.cloud/wp-content/uploads/2025/06/New-Logo-OS-AI1.png" alt="OspreyAI Labs" class="logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="javascript:void(0)" onclick="showPage('home')">Home</a></li>
+                <li><a href="javascript:void(0)" onclick="showPage('about')">About</a></li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)">Services</a>
+                    <div class="dropdown-content">
+                        <a href="javascript:void(0)" onclick="showPage('ai-advisory')">AI Advisory Services</a>
+                        <a href="javascript:void(0)" onclick="showPage('governance')">Governance & Guardrails</a>
+                        <a href="javascript:void(0)" onclick="showPage('ai-automation')">AI & Automation</a>
+                        <a href="javascript:void(0)" onclick="showPage('micro-gcc')">Micro GCC</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)">Solutions</a>
+                    <div class="dropdown-content">
+                        <a href="javascript:void(0)" onclick="showPage('supply-chain')">Supply Chain Management</a>
+                        <a href="javascript:void(0)" onclick="showPage('edi')">EDI</a>
+                        <a href="javascript:void(0)" onclick="showPage('transportation')">Transportation</a>
+                        <a href="javascript:void(0)" onclick="showPage('warehouse')">Warehouse Management</a>
+                        <a href="javascript:void(0)" onclick="showPage('order-to-cash')">Order to Cash</a>
+                        <a href="javascript:void(0)" onclick="showPage('procure-to-pay')">Procure to Pay</a>
+                        <a href="javascript:void(0)" onclick="showPage('sustainability')">Sustainability</a>
+                    </div>
+                </li>
+                <li><a href="javascript:void(0)" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <div id="home" class="page-content active">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Advisory · Automation · AI</div>
+                <h1>Focused Intelligence.<br>Real Impact.</h1>
+                <p class="hero-description">
+                    Enterprise‑grade AI strategy, agentic automation, and supply chain accelerators—delivered 
+                    with a governed factory approach from design to operate.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Book a discovery call</a>
+                    <a href="#services" class="btn btn-secondary">Explore services</a>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">6–10 wks</div>
+                        <div class="stat-label">to first production use case</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">40%+</div>
+                        <div class="stat-label">faster investigations with NL2SQL</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">18%</div>
+                        <div class="stat-label">stockout reduction (pilot)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24×7</div>
+                        <div class="stat-label">observability & guardrails</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section-light reveal">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Services</div>
+                    <h2 class="section-title">What we do</h2>
+                    <p class="section-description">
+                        Enterprise AI strategy, agentic automation, and supply chain solutions 
+                        delivered with governance and measurable impact.
+                    </p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">AI Advisory</h3>
+                        <div class="service-subtitle">Policies · Guardrails · COE</div>
+                        <p class="service-description">
+                            Enterprise AI strategy, risk & governance, ROI roadmaps, operating model & roles, playbooks.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <path d="M9 9h6v6H9z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">AI & Automation</h3>
+                        <div class="service-subtitle">Agentic AI · AIOps · MLOps</div>
+                        <p class="service-description">
+                            Design to run: architecture, pipelines, evals, observability, continuous improvement.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Supply Chain</h3>
+                        <div class="service-subtitle">O2C · P2P · TMS · WMS</div>
+                        <p class="service-description">
+                            Planning, fulfillment, and analytics with embedded AI—backed by accelerators.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">EDI Modernization</h3>
+                        <div class="service-subtitle">850/855/856/810 · 830/846</div>
+                        <p class="service-description">
+                            Modern EDI agents, validation & visibility dashboards, exceptions first.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-dark reveal">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Accelerators</div>
+                    <h2 class="section-title">Ready‑to‑run bricks</h2>
+                </div>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3 class="content-title">OspreyAI Cloud</h3>
+                        <p class="content-description">
+                            Supply‑chain demo data (SAP‑style), NL2SQL, RAG+KG, forecasting & route‑optimization starters.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3 class="content-title">Agentic Browser Automation</h3>
+                        <p class="content-description">
+                            Playwright MCP + local LLM flows to automate ERP/portal journeys reliably.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3 class="content-title">EDI Packs</h3>
+                        <p class="content-description">
+                            Prebuilt schemas & prompts for 850/855/856/810/830/846, anomaly detection & smart retries.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-light reveal">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Capabilities</div>
+                    <h2 class="section-title">From lab to production</h2>
+                </div>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3 class="content-title">Generative & Agentic AI</h3>
+                        <p class="content-description">
+                            Task‑oriented agents, tool use, orchestration with guardrails and evaluation.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3 class="content-title">Data & Cloud</h3>
+                        <p class="content-description">
+                            Modern lakehouse stacks, streaming, vector search, knowledge graphs.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3 class="content-title">Security & Governance</h3>
+                        <p class="content-description">
+                            Trustworthy AI: policies, human‑in‑the‑loop, audit, PII minimization, policy‑as‑code.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-medium reveal">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">How we work</div>
+                    <h2 class="section-title">A factory approach—without the factory feel</h2>
+                </div>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3 class="content-title">1. Discover</h3>
+                        <p class="content-description">
+                            Process walkthrough, data landscape, success criteria, risks & ROI.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3 class="content-title">2. Design & Pilot</h3>
+                        <p class="content-description">
+                            Architecture, guardrails, and a 6–10 week path to a measurable win.
+                        </p>
+                    </div>
+                    <div class="content-card">
+                        <h3 class="content-title">3. Scale</h3>
+                        <p class="content-description">
+                            Operate with monitoring, evals, and governance—expand to the next use cases.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="section-label" style="color: var(--main); border-color: var(--main);">Get started</div>
+                <h2>Let's design your first production‑ready AI use case</h2>
+                <p>
+                    Send us a short note with your process and data landscape—we'll return a crisp roadmap 
+                    with ROI, risks, and a 6–10 week plan.
+                </p>
+                <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Contact Us</a>
+            </div>
+        </section>
+    </div>
+
+    <div id="about" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">About OspreyAI</div>
+                <h1>We're an AI‑native startup building practical, trustworthy autonomy</h1>
+                <p class="hero-description">
+                    As pioneers in artificial intelligence and automation, we help organizations innovate, scale, 
+                    and excel—pairing agentic AI with strong governance so impact is both fast and responsible.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Talk to us</a>
+                    <a href="javascript:void(0)" onclick="showPage('ai-advisory')" class="btn btn-secondary">Explore what we do</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-light reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Mission</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3 class="service-title">Build AI that works with people</h3>
+                        <p class="service-description">
+                            We design agentic systems that augment judgment, automate toil, and keep humans in control.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <h3 class="service-title">Ship value, not experiments</h3>
+                        <p class="service-description">
+                            From pilot to production, we focus on measurable outcomes—time‑to‑value, quality, and resilience.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <h3 class="service-title">Govern by design</h3>
+                        <p class="service-description">
+                            Guardrails, auditability, and ethics are built into our platforms so adoption scales with trust.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <h3 class="service-title">Make AI accessible</h3>
+                        <p class="service-description">
+                            Composable services and clear UX lower the barrier from idea to impact across functions and teams.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-medium reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Story</h2>
+                    <p class="section-description">
+                        OspreyAI started with a simple observation: most tools surface data—very few take safe, 
+                        explainable action. We founded the company to close that gap with agentic automation you can trust.
+                    </p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025 → Formation</div>
+                        <div class="timeline-title">Company Founded</div>
+                        <p class="timeline-description">
+                            Prototyped policy‑aware agents and governance patterns.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2026 [Q1] → First Deployments</div>
+                        <div class="timeline-title">Initial Production</div>
+                        <p class="timeline-description">
+                            Initial production go‑lives across priority workflows.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2026 [Q2] → Scaling Up</div>
+                        <div class="timeline-title">Enterprise Scale</div>
+                        <p class="timeline-description">
+                            Scaled modules and expanded industry use cases.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>We're hiring builders</h2>
+                <p>
+                    If you love shipping useful AI with strong guardrails, we'd love to meet you. 
+                    Remote‑friendly across NA, EMEA, and APAC.
+                </p>
+                <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Email your resume</a>
+            </div>
+        </section>
+    </div>
+
+    <div id="contact" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Contact OspreyAI</div>
+                <h1>Let's build your next AI advantage</h1>
+                <p class="hero-description">
+                    Questions, projects, partnerships, media, or careers—tell us a bit about you and 
+                    we'll connect you with the right team.
+                </p>
+            </div>
+        </section>
+
+        <section class="section-light reveal">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Tell us about your needs</h3>
+                        <div class="contact-item">
+                            <h4>Sales</h4>
+                            <p>Exploring OspreyAI for your organization? Share context and we'll route your note to a solutions lead.</p>
+                            <p style="margin-top: 1rem;"><strong>Email:</strong> contact@ospreyai.cloud</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>Partnerships</h4>
+                            <p>Technology alliances, channel partners, or co‑innovation opportunities.</p>
+                        </div>
+                        <div class="contact-item">
+                            <h4>Careers</h4>
+                            <p>We're always meeting curious builders. Share your GitHub/LinkedIn in the message field.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Work Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Company</label>
+                                <input type="text" id="company" name="company">
+                            </div>
+                            <div class="form-group">
+                                <label for="role">Role</label>
+                                <input type="text" id="role" name="role">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest">I'm interested in</label>
+                                <select id="interest" name="interest">
+                                    <option value="">Select an option</option>
+                                    <option value="guardrails">AI Guardrails & Governance</option>
+                                    <option value="supply-chain">Autonomous Supply Chain</option>
+                                    <option value="automation">AI Automation</option>
+                                    <option value="gcc">Global Capability Center (GCC)</option>
+                                    <option value="advisory">Custom AI Advisory</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country/Region</label>
+                                <input type="text" id="country" name="country">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">How can we help?</label>
+                                <textarea id="message" name="message"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="ai-advisory" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">AI Advisory Services</div>
+                <h1>Guiding Enterprises Through the New Era of Intelligent Transformation</h1>
+                <p class="hero-description">
+                    Artificial Intelligence is no longer an experiment—it is the engine reshaping industries. 
+                    At OspreyAI, our AI Advisory Services empower organizations to harness this potential 
+                    with clarity, governance, and measurable impact.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Book a Strategy Call</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="governance" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">AI Guardrails & Governance</div>
+                <h1>Building Trustworthy, Secure, and Responsible AI at Scale</h1>
+                <p class="hero-description">
+                    Innovation must be balanced with responsibility. We embed practical guardrails 
+                    so every AI initiative is powerful, ethical, transparent, and secure.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Book a Strategy Call</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="ai-automation" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">AI & Automation</div>
+                <h1>Generative AI & Automation that delivers real‑world outcomes</h1>
+                <p class="hero-description">
+                    Transform operations, enhance efficiency, and drive innovation with AI‑powered automation. 
+                    We blend Generative AI with proven automation patterns.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Schedule a Consultation</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="supply-chain" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Autonomous Supply Chain</div>
+                <h1>Agents that sense, predict, decide, act, and learn</h1>
+                <p class="hero-description">
+                    We help enterprises modernize end‑to‑end supply chains with autonomous, policy‑aware agents—improving 
+                    service, reducing cost‑to‑serve, and increasing resilience.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Request a consultation</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="micro-gcc" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Micro GCC</div>
+                <h1>Global Capability Center</h1>
+                <p class="hero-description">
+                    Build your distributed team with OspreyAI's Micro GCC services.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="edi" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">EDI Solutions</div>
+                <h1>Electronic Data Interchange</h1>
+                <p class="hero-description">
+                    Modernize your EDI infrastructure with AI-powered automation.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="transportation" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Transportation Management</div>
+                <h1>Optimize Your Logistics</h1>
+                <p class="hero-description">
+                    AI-powered route optimization and real-time tracking.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="warehouse" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Warehouse Management</div>
+                <h1>Intelligent Warehouse Operations</h1>
+                <p class="hero-description">
+                    Maximize efficiency with AI-driven inventory management.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Explore Solutions</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="order-to-cash" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Order to Cash</div>
+                <h1>Streamline Your Revenue Cycle</h1>
+                <p class="hero-description">
+                    Automate order processing and reduce DSO.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="procure-to-pay" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Procure to Pay</div>
+                <h1>Smarter Procurement Processes</h1>
+                <p class="hero-description">
+                    End-to-end P2P automation with AI-powered sourcing.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="sustainability" class="page-content">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-subtitle">Sustainability</div>
+                <h1>Build a Sustainable Future</h1>
+                <p class="hero-description">
+                    Leverage AI to optimize operations for environmental impact.
+                </p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="https://ospreyai.cloud/wp-content/uploads/2025/06/New-Logo-OS-AI1.png" alt="OspreyAI Labs" style="height: 50px; margin-bottom: 1.5rem;">
+                <p style="color: rgba(255,255,255,0.75); line-height: 1.8; max-width: 300px;">
+                    Enterprise‑grade AI strategy, agentic automation, and supply chain accelerators.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="showPage('ai-advisory')">AI Advisory</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('governance')">Governance & Guardrails</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('ai-automation')">AI & Automation</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('micro-gcc')">Micro GCC</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Solutions</h3>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="showPage('supply-chain')">Supply Chain</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('edi')">EDI</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('transportation')">Transportation</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('warehouse')">Warehouse Management</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('sustainability')">Sustainability</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="showPage('about')">About</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 OspreyAI Labs. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                const navLinks = document.getElementById('navLinks');
+                if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+                setTimeout(() => revealOnScroll(), 100);
+            }
+        }
+
+        function revealOnScroll() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            revealOnScroll();
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        window.addEventListener('load', revealOnScroll);
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                const href = a.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
